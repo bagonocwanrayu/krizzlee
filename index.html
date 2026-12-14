@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf4ff">
+  <title>A little invitation for you ♡</title>
+  <style>
+    :root {
+      --ink: #29496f;
+      --muted: #7189a8;
+      --blue: #5688c4;
+      --blue-dark: #3f70ad;
+      --pale: #eaf4ff;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 15%, #d7eaff 0 8%, transparent 28%),
+        radial-gradient(circle at 90% 85%, #dce8ff 0 7%, transparent 27%),
+        linear-gradient(145deg, #f7fbff, #e7f2ff 55%, #f5f8ff);
+      overflow-x: hidden;
+    }
+    .sparkle {
+      position: fixed;
+      color: #91b5df;
+      opacity: .55;
+      pointer-events: none;
+      animation: float 5s ease-in-out infinite;
+      font-size: 22px;
+    }
+    .s1 { top: 10%; left: 9%; }
+    .s2 { top: 20%; right: 10%; animation-delay: 1s; }
+    .s3 { bottom: 12%; left: 12%; animation-delay: 2s; }
+    .s4 { bottom: 18%; right: 8%; animation-delay: .5s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(10deg); }
+    }
+    .card {
+      width: min(100%, 460px);
+      position: relative;
+      padding: 34px 27px 28px;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 30px;
+      background: rgba(255,255,255,.84);
+      box-shadow: 0 22px 65px rgba(66, 105, 153, .16);
+      text-align: center;
+      backdrop-filter: blur(12px);
+      animation: appear .65s ease both;
+    }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(14px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #7295bf;
+      font-size: 11px;
+      letter-spacing: .19em;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0;
+      color: #345d91;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      font-size: clamp(30px, 8vw, 39px);
+      line-height: 1.15;
+    }
+    .subtitle {
+      margin: 12px 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .letter {
+      padding: 22px 20px;
+      margin: 0 0 23px;
+      border: 1px solid #e1edfa;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #f9fcff, #eff6ff);
+      color: #526b8b;
+      font-size: 15px;
+      line-height: 1.85;
+      text-align: left;
+    }
+    .button {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      padding: 16px 22px;
+      background: linear-gradient(110deg, #679bd3, #477bb9);
+      color: white;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      cursor: pointer;
+      box-shadow: 0 9px 20px rgba(71,123,185,.24);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(71,123,185,.3); }
+    .button:active { transform: scale(.985); }
+    .details {
+      margin: 22px 0;
+      padding: 5px 18px;
+      border-radius: 19px;
+      background: #f4f8fe;
+      border: 1px solid #e3edf9;
+      text-align: left;
+    }
+    .detail {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #e3edf8;
+      font-size: 14px;
+    }
+    .detail:last-child { border-bottom: 0; }
+    .detail span { color: #8198b5; font-size: 11px; letter-spacing: .12em; font-weight: 700; }
+    .detail strong { color: #3d5f89; font-size: 14px; font-weight: 700; text-align: right; }
+    .choice-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .choice-row .yes { flex: 1; padding: 19px 12px; font-size: 19px; }
+    .playful-yes {
+      flex: 0 0 auto;
+      min-width: 76px;
+      padding: 12px 13px;
+      border: 1px solid #c8ddf4;
+      border-radius: 18px;
+      background: #f2f7ff;
+      color: #527ba9;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      transform: rotate(3deg);
+      box-shadow: 0 5px 12px rgba(71,123,185,.10);
+    }
+    .small-note { margin: 18px 0 0; color: #91a4bd; font-size: 12px; }
+    .hidden { display: none; }
+    .screen { animation: appear .45s ease both; }
+    .success-heart {
+      display: inline-grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      margin: 5px 0 18px;
+      border-radius: 50%;
+      background: #e8f2ff;
+      font-size: 37px;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+    @media (max-width: 380px) {
+      .card { padding: 29px 20px 24px; }
+      .letter { padding: 18px 16px; font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <span class="sparkle s1">✧</span>
+  <span class="sparkle s2">♡</span>
+  <span class="sparkle s3">✦</span>
+  <span class="sparkle s4">♡</span>
+
+  <main class="card">
+    <section id="messageScreen" class="screen">
+      <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+      <h1>A little message<br>for you 🩵</h1>
+      <p class="subtitle">There's something I've been wanting to ask you...</p>
+      <div class="letter">
+        I know we once planned to go to Lantapan, but that date didn't happen. I've been wanting to make that plan happen again because I still want us to have that day together. So I thought, why not try again this time? I have a little date planned for us, and I really hope you'll come with me. ♡
+      </div>
+      <button class="button" id="nextButton">NEXT <span aria-hidden="true">→</span></button>
+      <p class="small-note">just a little something made for you ♡</p>
+    </section>
+
+    <section id="inviteScreen" class="screen hidden">
+      <p class="eyebrow">OFFICIAL DATE INVITATION</p>
+      <h1>Date ta this<br>Dec 18, please? 🩵</h1>
+      <p class="subtitle">I already have a day in mind for us.</p>
+
+      <div class="details">
+        <div class="detail"><span>PICK-UP</span><strong>9:30 AM 🚗</strong></div>
+        <div class="detail"><span>LUNCH</span><strong>Lantapan 🍽️</strong></div>
+        <div class="detail"><span>AFTER LUNCH</span><strong>Cinema date 🎬</strong></div>
+      </div>
+
+      <div class="choice-row">
+        <button class="button yes" id="yesButton">YES, LET'S GO! 🩵</button>
+        <span class="playful-yes" aria-label="Yess!">yess! ♡</span>
+      </div>
+      <p class="small-note">I hope you'll say yes. ♡</p>
+    </section>
+
+    <section id="successScreen" class="screen hidden">
+      <p class="eyebrow">IT'S A DATE!</p>
+      <div class="success-heart">💙</div>
+      <h1>YAY! See you on Dec 18!</h1>
+      <p class="subtitle">I'll pick you up at 9:30 AM. Can't wait to finally make our Lantapan plan happen. See you, pretty! 🩵</p>
+      <p class="small-note">This made me smile already. ♡</p>
+    </section>
+  </main>
+
+  <script>
+    const messageScreen = document.getElementById("messageScreen");
+    const inviteScreen = document.getElementById("inviteScreen");
+    const successScreen = document.getElementById("successScreen");
+
+    document.getElementById("nextButton").addEventListener("click", () => {
+      messageScreen.classList.add("hidden");
+      inviteScreen.classList.remove("hidden");
+    });
+
+    document.getElementById("yesButton").addEventListener("click", () => {
+      inviteScreen.classList.add("hidden");
+      successScreen.classList.remove("hidden");
+      for (let i = 0; i < 12; i++) {
+        const heart = document.createElement("span");
+        heart.textContent = ["♡", "✦", "💙", "✧"][i % 4];
+        heart.style.cssText = `
+          position: fixed; left: ${Math.random() * 100}vw; top: -30px;
+          color: #679bd3; font-size: ${18 + Math.random() * 16}px;
+          pointer-events: none; z-index: 5;
+          animation: fall ${2 + Math.random() * 2}s linear forwards;
+        `;
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4200);
+      }
+    });
+
+    const style = document.createElement("style");
+    style.textContent = "@keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }";
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
